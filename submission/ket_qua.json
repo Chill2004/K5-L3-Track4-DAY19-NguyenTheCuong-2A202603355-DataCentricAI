@@ -1,0 +1,428 @@
+{
+  "progress": {
+    "do_sang": "ok",
+    "dhash": "ok",
+    "phien_chong": "ok",
+    "chia_theo_phien": "ok",
+    "kiem_hinh_hoc": "ok",
+    "cat_vao_anh": "ok",
+    "lat_ngang_yolo": "ok",
+    "chon_ket_hop": "ok",
+    "bootstrap_phien": "ok",
+    "bam_noi_dung": "ok",
+    "manifest": "ok"
+  },
+  "bien_ban": [
+    {
+      "doi_tuong": "10 khung",
+      "truoc": "nằm ở val, trùng nội dung với khung train",
+      "bang_chung": "SHA-256 / dHash ≤ 4 bit + cùng phiên, t",
+      "hanh_dong": "bỏ khỏi bản dẫn xuất (giữ file thô)",
+      "kiem_sau": "0 nhóm trùng giữa các tập"
+    },
+    {
+      "doi_tuong": "58 phiên",
+      "truoc": "phiên vừa ở train vừa ở val",
+      "bang_chung": "phien_chong()",
+      "hanh_dong": "chia lại theo phiên, phân tầng sáng/tối, seed 0",
+      "kiem_sau": "0 phiên chồng tập"
+    },
+    {
+      "lo": "L03",
+      "doi_tuong": "lô L03 (91 khung)",
+      "truoc": "nhãn thô",
+      "bang_chung": "Bảng phân bố lớp ghi 19.5% hộp người và 0.0% hộp xe hai bánh. Cách ly 91 khung vì có lỗi đổi lớp và cần giữ suất cho L07 và pool.",
+      "hanh_dong": "cach_ly",
+      "kiem_sau": "91 khung ra khỏi train/val"
+    },
+    {
+      "lo": "L05",
+      "doi_tuong": "lô L05 (140 khung)",
+      "truoc": "nhãn thô",
+      "bang_chung": "Bảng lỗi hình học ghi 400 hộp tràn biên. Cắt hộp theo mép ảnh để giữ khung, sau đó kiểm lại số lỗi.",
+      "hanh_dong": "cat_vao_anh",
+      "kiem_sau": "0 lỗi hình học"
+    },
+    {
+      "lo": "L07",
+      "doi_tuong": "lô L07 (33 khung)",
+      "truoc": "nhãn thô",
+      "bang_chung": "Bảng dự đoán chưa khớp ghi 1.21 hộp/khung, với 33 khung và 2 phiên tối. Gán lại cả lô để giữ các phiên tối.",
+      "hanh_dong": "gan_lai",
+      "kiem_sau": "33 khung đã gán lại"
+    },
+    {
+      "doi_tuong": "27 khung pool",
+      "truoc": "chưa gán nhãn",
+      "bang_chung": "Chọn K với 27 suất còn lại, phủ 4 phiên tối. Giới hạn 4 khung mỗi phiên và dành khoảng 30% suất cho mẫu ngẫu nhiên để kiểm cả những khung M0 không đề xuất người.",
+      "hanh_dong": "gán mới → thêm vào train (v2)",
+      "kiem_sau": "13 phiên mới, 8 khung thuộc phiên tối"
+    }
+  ],
+  "giao_thuc": {
+    "mo_hinh": "yolo26n.pt",
+    "imgsz": 640,
+    "batch": 16,
+    "seed": 0,
+    "epochs": 15,
+    "conf": 0.25,
+    "iou_ghep": 0.5,
+    "tieu_chi_dat": {
+      "recall_nguoi_toi_tang_it_nhat": 0.02,
+      "mAP50_giam_toi_da": 0.01
+    },
+    "test_sha": "85e9b4cdf96ce75e9e0e6f5239948e64212eb5ab91a491a5a683ef5fd8235e60",
+    "lat_cat": "do_sang < 70 (khung)",
+    "lat_cat_sha": "b41f8ed6e047676505f102ab77f1ef795064e696d9df4c35da9b70d5e55d1600",
+    "khoa_luc": "2026-12-03T05:18:23.435611+00:00"
+  },
+  "ket_qua_ab": [
+    {
+      "mo_hinh": "A · D19-v1",
+      "mAP50_tat_ca": 0.29668820922977507,
+      "mAP50_sang": 0.29750165418308766,
+      "mAP50_toi": 0.29556413699311573,
+      "recall_tat_ca": 0.3533823420212371,
+      "fp_moi_khung_tat_ca": 12.636752136752136,
+      "so_khung_tat_ca": 234,
+      "so_vat_tat_ca": 13467,
+      "so_phien_tat_ca": 24,
+      "recall_nguoi_tat_ca": 0.195821854912764,
+      "fp_nguoi_moi_khung_tat_ca": 3.675213675213675,
+      "so_nguoi_tat_ca": 4356,
+      "so_phien_co_nguoi_tat_ca": 24,
+      "recall_sang": 0.35632873425314937,
+      "fp_moi_khung_sang": 11.901041666666666,
+      "so_khung_sang": 192,
+      "so_vat_sang": 11669,
+      "so_phien_sang": 20,
+      "recall_nguoi_sang": 0.17212881162724422,
+      "fp_nguoi_moi_khung_sang": 2.5833333333333335,
+      "so_nguoi_sang": 3509,
+      "so_phien_co_nguoi_sang": 20,
+      "recall_toi": 0.3342602892102336,
+      "fp_moi_khung_toi": 16.0,
+      "so_khung_toi": 42,
+      "so_vat_toi": 1798,
+      "so_phien_toi": 10,
+      "recall_nguoi_toi": 0.2939787485242031,
+      "fp_nguoi_moi_khung_toi": 8.666666666666666,
+      "so_nguoi_toi": 847,
+      "so_phien_co_nguoi_toi": 10,
+      "train_key": "ea7b7d4da9150615dd98acfdd21c8362d5e4a49bc07a095ccdf12bfc3b22e243",
+      "checkpoint_sha": "ca746a3e21a61450457f8887fe7bb0ae11ae1dc761e376b721f809a7624a1a5a"
+    },
+    {
+      "mo_hinh": "B · D19-v2",
+      "mAP50_tat_ca": 0.3035636787776789,
+      "mAP50_sang": 0.3014438716352023,
+      "mAP50_toi": 0.31302433934508705,
+      "recall_tat_ca": 0.3669711145763719,
+      "fp_moi_khung_tat_ca": 12.897435897435898,
+      "so_khung_tat_ca": 234,
+      "so_vat_tat_ca": 13467,
+      "so_phien_tat_ca": 24,
+      "recall_nguoi_tat_ca": 0.20798898071625344,
+      "fp_nguoi_moi_khung_tat_ca": 3.9145299145299144,
+      "so_nguoi_tat_ca": 4356,
+      "so_phien_co_nguoi_tat_ca": 24,
+      "recall_sang": 0.37004027765875397,
+      "fp_moi_khung_sang": 12.71875,
+      "so_khung_sang": 192,
+      "so_vat_sang": 11669,
+      "so_phien_sang": 20,
+      "recall_nguoi_sang": 0.1860929039612425,
+      "fp_nguoi_moi_khung_sang": 2.8072916666666665,
+      "so_nguoi_sang": 3509,
+      "so_phien_co_nguoi_sang": 20,
+      "recall_toi": 0.3470522803114572,
+      "fp_moi_khung_toi": 13.714285714285714,
+      "so_khung_toi": 42,
+      "so_vat_toi": 1798,
+      "so_phien_toi": 10,
+      "recall_nguoi_toi": 0.2987012987012987,
+      "fp_nguoi_moi_khung_toi": 8.976190476190476,
+      "so_nguoi_toi": 847,
+      "so_phien_co_nguoi_toi": 10,
+      "train_key": "e5bc0ce86a7010ed5efa3cfee0aaa5d84ad77f98f4e26c1e34ec855000620060",
+      "checkpoint_sha": "fc33209cd67c7aa70a0b5eba95848384ea90d021dd5cef3675692222f3896545"
+    },
+    {
+      "mo_hinh": "C · v1 + đêm giả",
+      "mAP50_tat_ca": 0.2932343997309175,
+      "mAP50_sang": 0.29178495918530295,
+      "mAP50_toi": 0.3000261979135462,
+      "recall_tat_ca": 0.3623672681369273,
+      "fp_moi_khung_tat_ca": 13.26923076923077,
+      "so_khung_tat_ca": 234,
+      "so_vat_tat_ca": 13467,
+      "so_phien_tat_ca": 24,
+      "recall_nguoi_tat_ca": 0.2033976124885216,
+      "fp_nguoi_moi_khung_tat_ca": 4.17948717948718,
+      "so_nguoi_tat_ca": 4356,
+      "so_phien_co_nguoi_tat_ca": 24,
+      "recall_sang": 0.36532693461307736,
+      "fp_moi_khung_sang": 12.682291666666666,
+      "so_khung_sang": 192,
+      "so_vat_sang": 11669,
+      "so_phien_sang": 20,
+      "recall_nguoi_sang": 0.1792533485323454,
+      "fp_nguoi_moi_khung_sang": 3.0364583333333335,
+      "so_nguoi_sang": 3509,
+      "so_phien_co_nguoi_sang": 20,
+      "recall_toi": 0.3431590656284761,
+      "fp_moi_khung_toi": 15.952380952380953,
+      "so_khung_toi": 42,
+      "so_vat_toi": 1798,
+      "so_phien_toi": 10,
+      "recall_nguoi_toi": 0.30342384887839435,
+      "fp_nguoi_moi_khung_toi": 9.404761904761905,
+      "so_nguoi_toi": 847,
+      "so_phien_co_nguoi_toi": 10
+    }
+  ],
+  "khoang_tin_cay": {
+    "A_recall_sang": [
+      0.28540779941888916,
+      0.42692156340355986
+    ],
+    "A_recall_nguoi_sang": [
+      0.11927953621394347,
+      0.23786907273926886
+    ],
+    "A_recall_toi": [
+      0.26486964450986206,
+      0.39703479072247394
+    ],
+    "A_recall_nguoi_toi": [
+      0.16632184524955212,
+      0.40888138710318767
+    ],
+    "B_recall_sang": [
+      0.296533719170396,
+      0.43776698902358013
+    ],
+    "B_recall_nguoi_sang": [
+      0.12995819815836365,
+      0.2574544581248078
+    ],
+    "B_recall_toi": [
+      0.2824385045900542,
+      0.4110062738976816
+    ],
+    "B_recall_nguoi_toi": [
+      0.16787709348598667,
+      0.42727777521640387
+    ]
+  },
+  "da_gui_gan_nhan": 60,
+  "nhat_ky": [
+    {
+      "viec": "train",
+      "ten": "M0_nhom_truoc",
+      "key": "39eeb59ca37929730629e110ea0a83b174f15706b77a560556bf414e78de12c9",
+      "bat_dau": "2026-12-03T04:39:49.864451+00:00",
+      "epochs": 15,
+      "du_lieu_sha": "a84e557f89f8800845ba2a8b5c80888290a83f10aa28dd1fa0252fafd4943bef",
+      "giao_thuc_sha": "c4743d8168bce4dd0cb381c49c3e1960a65ce24559895ab4230f8218b8669d1e",
+      "checkpoint_sha": "6de88d51f78f800e84322c15d114821613caf7b430522a4f39a697fedd053fbb",
+      "dung_lai": false
+    },
+    {
+      "viec": "bo_ban_sao",
+      "khung": [
+        "K0740",
+        "K0744",
+        "K0820",
+        "K0821",
+        "K0822",
+        "K0823",
+        "K0824",
+        "K0825",
+        "K0826",
+        "K0827"
+      ]
+    },
+    {
+      "viec": "chia_theo_phien",
+      "seed": 0,
+      "ti_le_val": 0.2
+    },
+    {
+      "viec": "quyet_dinh_lo",
+      "lo": "L03",
+      "hanh_dong": "cach_ly",
+      "so_khung": 91
+    },
+    {
+      "viec": "quyet_dinh_lo",
+      "lo": "L05",
+      "hanh_dong": "cat_vao_anh",
+      "so_khung": 140
+    },
+    {
+      "viec": "gui_gan_nhan",
+      "so_khung": 33,
+      "ly_do": "gán lại lô L07",
+      "khung": [
+        "K0023",
+        "K0041",
+        "K0048",
+        "K0098",
+        "K0111",
+        "K0112",
+        "K0138",
+        "K0144",
+        "K0151",
+        "K0164",
+        "K0196",
+        "K0230",
+        "K0284",
+        "K0297",
+        "K0308",
+        "K0331",
+        "K0351",
+        "K0356",
+        "K0408",
+        "K0409",
+        "K0434",
+        "K0449",
+        "K0463",
+        "K0508",
+        "K0516",
+        "K0583",
+        "K0612",
+        "K0631",
+        "K0638",
+        "K0677",
+        "K0693",
+        "K0720",
+        "K0748"
+      ]
+    },
+    {
+      "viec": "quyet_dinh_lo",
+      "lo": "L07",
+      "hanh_dong": "gan_lai",
+      "so_khung": 33
+    },
+    {
+      "viec": "gui_gan_nhan",
+      "so_khung": 27,
+      "ly_do": "Chọn K với 27 suất còn lại, phủ 4 phiên tối. Giới hạn 4 khung mỗi phiên và dành khoảng 30% suất cho mẫu ngẫu nhiên để kiểm cả những khung M0 không đề xuất người.",
+      "khung": [
+        "U0130",
+        "U0111",
+        "U0100",
+        "U0203",
+        "U0068",
+        "U0073",
+        "U0170",
+        "U0041",
+        "U0132",
+        "U0206",
+        "U0118",
+        "U0245",
+        "U0164",
+        "U0005",
+        "U0268",
+        "U0070",
+        "U0044",
+        "U0240",
+        "U0037",
+        "U0046",
+        "U0174",
+        "U0191",
+        "U0230",
+        "U0042",
+        "U0185",
+        "U0196",
+        "U0126"
+      ]
+    },
+    {
+      "viec": "train",
+      "ten": "A_D19-v1",
+      "key": "ea7b7d4da9150615dd98acfdd21c8362d5e4a49bc07a095ccdf12bfc3b22e243",
+      "bat_dau": "2026-12-03T05:18:34.194351+00:00",
+      "epochs": 15,
+      "du_lieu_sha": "9d4dcf6507f34c5ce19044b31d480e8d4a9bde3ab6ec09118fc2b48caa57bb91",
+      "giao_thuc_sha": "de143e6ae60e5b8609e80593b5c1bfa6797d8239d7080fe0ae58196d0b70ea21",
+      "checkpoint_sha": "ca746a3e21a61450457f8887fe7bb0ae11ae1dc761e376b721f809a7624a1a5a",
+      "dung_lai": false
+    },
+    {
+      "viec": "train",
+      "ten": "B_D19-v2",
+      "key": "e5bc0ce86a7010ed5efa3cfee0aaa5d84ad77f98f4e26c1e34ec855000620060",
+      "bat_dau": "2026-12-03T05:21:09.979059+00:00",
+      "epochs": 15,
+      "du_lieu_sha": "f11a41ec7377818584e52a566a1402c009762d19d1fc03b81fe4d088102ce93e",
+      "giao_thuc_sha": "de143e6ae60e5b8609e80593b5c1bfa6797d8239d7080fe0ae58196d0b70ea21",
+      "checkpoint_sha": "fc33209cd67c7aa70a0b5eba95848384ea90d021dd5cef3675692222f3896545",
+      "dung_lai": false
+    },
+    {
+      "viec": "lam_toi",
+      "so_khung": 27,
+      "cha": [
+        "K0557",
+        "K0614",
+        "K0054",
+        "K0373",
+        "K0755",
+        "K0715",
+        "K0585",
+        "K0436",
+        "K0702",
+        "K0515",
+        "K0312",
+        "K0745",
+        "K0189",
+        "K0408",
+        "K0190",
+        "K0135",
+        "K0357",
+        "K0789",
+        "K0198",
+        "K0445",
+        "K0144",
+        "K0105",
+        "K0475",
+        "K0694",
+        "K0146",
+        "K0510",
+        "K0640"
+      ]
+    },
+    {
+      "viec": "train",
+      "ten": "C_D19-v1-dem-gia",
+      "key": "06d8f0e5f904f091d073383e034a1cbb7704994698db9dd0d5ba8b2e677ff64e",
+      "bat_dau": "2026-12-03T05:30:04.670454+00:00",
+      "epochs": 15,
+      "du_lieu_sha": "82a6048cfbb84500ff4435dbe85800690705674d0abf45f1164a8c7f0999c653",
+      "giao_thuc_sha": "de143e6ae60e5b8609e80593b5c1bfa6797d8239d7080fe0ae58196d0b70ea21",
+      "checkpoint_sha": "dcf334874070f81fc2dee27fd32150efac2a05b3a916c9de0ff9d684be29b96a",
+      "dung_lai": false
+    }
+  ],
+  "answers": {
+    "Q1": "mAP50 của M0 trên val thô, test toàn bộ, test sáng và test tối lần lượt là 0,305; 0,306; 0,305 và 0,303. Ở ngưỡng điểm 0,25, recall chung giảm từ 0,374 ở lát sáng xuống 0,325 ở lát tối, nhưng recall riêng lớp người tăng từ 0,190 lên 0,246, nên lần đo này chưa ủng hộ nhận định M0 bỏ sót người nhiều hơn vào ban đêm, dù nó vẫn bỏ sót khoảng 75,4% người có nhãn trong lát tối.\n\nGiả thuyết thiếu ảnh tối có cơ sở vì train thô chỉ có 22 khung tối (3,4%), còn test có 42 khung tối (17,9%) với 847 người trong 10 phiên có người, riêng P9953 và P9948 chiếm 22/42 khung tối, nên em sẽ thử bổ sung các phiên tối độc lập vào train rồi đo lại trên cùng test. Về chất lượng nhãn, hiện chưa đủ bằng chứng; em sẽ kiểm thủ công các hộp nét đứt ở Phần 3 để phân biệt người bị thiếu nhãn với dự đoán nhầm của M0. Vì mAP50 và recall chung gộp nhiều lớp, em sẽ kiểm riêng recall người theo từng phiên và tính khoảng tin cậy theo phiên để xem chênh lệch sáng–tối có ổn định hay không.",
+    "Q2": "Hai bản gần trùng mang mã phiên PX001 và PX002. phien_chong nhóm theo mã phiên, nên bản nhập lại mang mã khác có thể lọt qua. dHash so sánh cấu trúc sáng tối của ảnh nên vẫn có thể nhận ra bản được nén lại hoặc tăng sáng nhẹ. Một bản bị cắt mạnh rồi xoay có thể làm đổi cả byte ảnh lẫn dHash đủ để cả hai phép kiểm bỏ lọt.",
+    "Q3": "mAP50 của M0 trên val thô là 0,305 và trên test toàn bộ là 0,306, chênh 0,001. Khác biệt về điều kiện chiếu sáng và chất lượng nhãn giữa hai tập có thể ảnh hưởng đến chênh lệch này. Để đo riêng ảnh hưởng của rò rỉ, huấn luyện hai mô hình trên cùng kho ảnh đã bỏ trùng và sửa nhãn, giữ nguyên tỷ lệ chia và cấu hình train, chỉ đổi cách chia theo khung thành chia theo phiên, rồi so sánh trên cùng test niêm phong.",
+    "Q4": "L03 gán nhầm xe hai bánh thành người, nhưng lớp người hợp lệ và hình học hộp có thể vẫn đúng nên hàm không báo lỗi. L07 bỏ sót người nên không có hộp để kiểm. IoU chỉ đo độ chồng giữa hai hộp đã có, vì vậy IoU trung bình vẫn có thể cao dù nhiều người chưa được gán nhãn.",
+    "Q5": "Chọn gán lại L07 vì bảng ghi trung bình 1,21 dự đoán chưa khớp mỗi khung. Gán lại cả 33 khung tốn 33/60 suất, giữ được 2 phiên tối trong train/val và còn 27 suất cho pool. Nếu cách ly L07, sẽ mất 2 phiên tối đó nhưng còn đủ 60 suất cho pool. Giữ nguyên nhãn thiếu có thể khiến mô hình học vùng có người là nền, làm tăng nguy cơ bỏ sót người.",
+    "Q6": "Ảnh lam_toi giảm sáng trên toàn khung và tạo ám xanh. Trong ảnh đêm thật T0012, đèn trắng rất sáng ở giao lộ trong khi các tòa nhà gần như đen. Ở T0018, đèn vàng chiếu từng đoạn đường, còn vùng cây chìm trong bóng tối. Sự chênh sáng cục bộ này có thể làm mất chi tiết của người, nên mô hình học từ ảnh làm tối nhân tạo vẫn có thể bỏ sót người trong cảnh đêm thật.\n\nTrong bài toán nhận diện biển rẽ trái và rẽ phải, lật ngang làm đảo hướng mũi tên, nên phải đổi cả lớp nhãn dù tọa độ hộp đã lật đúng.",
+    "Q7": "H bỏ qua các khung M0 không đề xuất người vì chúng không có điểm bất định. K lấy thêm mẫu ngẫu nhiên nên chọn được khung U0203, nơi M0 đề xuất 0 người nhưng nhãn có 2 người. Tỷ lệ lỗi trên 27 khung đã chọn chịu ảnh hưởng của cách lấy mẫu theo điểm bất định và giới hạn mỗi phiên. Muốn ước tính tỷ lệ lỗi ngoài hiện trường, cần lấy mẫu đại diện từ các phiên vận hành.",
+    "Q8": "B chưa đạt tiêu chí đã khóa. Recall người lát tối tăng từ 0,294 lên 0,299, tức khoảng 0,5 điểm phần trăm, thấp hơn mức yêu cầu 2 điểm. mAP50 toàn test tăng từ 0,297 lên 0,304 nên đạt tiêu chí mức giảm tối đa 1 điểm phần trăm. Khoảng tin cậy 95% của recall người lát tối khá rộng, từ 0,17–0,41 cho A và 0,17–0,43 cho B, trên 847 người thuộc 10 phiên có người. Lần sau nên bổ sung các phiên đêm độc lập ở nhiều giao lộ, với điều kiện chiếu sáng khác nhau và có người nhỏ hoặc bị che khuất để kiểm xem mức tăng có ổn định không.",
+    "Q9": "M0 và A dùng cùng test nhưng khác cả cách chia, thành phần tập train và chất lượng nhãn, nên chênh lệch gộp tác động của nhiều thay đổi. So A với B công bằng hơn vì giữ nguyên mô hình, cấu hình huấn luyện, val và test, chỉ thêm 27 khung pool đã gán nhãn vào train của B. Phép so này kiểm tra việc thêm 27 khung đó có cải thiện recall người lát tối mà vẫn giữ mAP50 toàn test trong ngưỡng hay không.",
+    "Q10": "Chúng tôi sẽ chỉ nói dữ liệu mới tốt hơn khi D19-v2 dựng lại đúng mã băm trong manifest (579dbf17199cf5ce) và A, B được đo trên cùng test niêm phong (85e9b4cdf96ce75e) theo giao thức đã khóa. Trên lát tối có độ sáng dưới 70, gồm 42 khung thuộc 10 phiên có người, B phải tăng recall người ít nhất 2 điểm phần trăm so với A, đồng thời mAP50 toàn test giảm tối đa 1 điểm phần trăm. Lần chạy này, recall người chỉ tăng khoảng 0,5 điểm phần trăm nên B chưa đạt."
+  },
+  "env": {
+    "device": "0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.171",
+    "epochs": 15
+  }
+}
